@@ -329,3 +329,13 @@
     });
   }
 })();
+
+// Smooth anchor scroll for menu links (offset under fixed header)
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); if (id.length < 2) return;
+  const el = document.querySelector(id); if (!el) return;
+  e.preventDefault();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollTo({ top: el.getBoundingClientRect().top + scrollY - 80, behavior: reduce ? 'auto' : 'smooth' });
+  history.pushState(null, '', id);
+}));
